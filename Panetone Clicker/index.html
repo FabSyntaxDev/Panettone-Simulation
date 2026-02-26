@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panetone Clicker Deluxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <main class="game-container">
+        <header class="game-header">
+            <h1>Panetone Clicker</h1>
+            <div class="stats-panel glass">
+                <div class="stat-item">
+                    <span class="label">Nivel</span>
+                    <span id="level-display" class="value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Cliques</span>
+                    <span id="click-count" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Por Segundo</span>
+                    <span id="cps-display" class="value">0</span>
+                </div>
+            </div>
+            <div class="progress-container glass">
+                <div id="level-progress" class="progress-bar"></div>
+            </div>
+        </header>
+
+        <section class="click-area">
+            <div id="panetone-container" class="panetone-wrapper">
+                <img id="panetone-image" src="Assets/panetone_default.png" alt="Panetone Delicioso">
+                <div id="click-floating-container"></div>
+            </div>
+        </section>
+
+        <aside class="side-panel glass">
+            <div class="panel-tabs">
+                <button class="tab-btn active" onclick="switchTab('upgrades')">Upgrades</button>
+                <button class="tab-btn" onclick="switchTab('skins')">Skins</button>
+            </div>
+
+            <div id="upgrades-tab" class="shop-content active">
+                <h2>Loja de Upgrades</h2>
+                <div class="shop-items">
+                    <div class="shop-item glass" id="item-autoclicker">
+                        <div class="item-info">
+                            <h3>Auto-Clicker</h3>
+                            <p>Clica sozinho por você</p>
+                            <span class="cost">Custo: <span id="autoclicker-cost">50</span></span>
+                        </div>
+                        <button class="buy-btn" onclick="buyAutoClicker()">Comprar</button>
+                        <div class="item-count" id="autoclicker-count">0</div>
+                    </div>
+
+                    <div class="shop-item glass" id="item-multiplier">
+                        <div class="item-info">
+                            <h3>Multiplicador</h3>
+                            <p>Aumenta o valor de cada clique</p>
+                            <span class="cost">Custo: <span id="multiplier-cost">100</span></span>
+                        </div>
+                        <button class="buy-btn" onclick="buyMultiplier()">Comprar</button>
+                        <div class="item-count" id="multiplier-count">0</div>
+                    </div>
+
+                    <div class="shop-item glass locked" id="item-special">
+                        <div class="item-info">
+                            <h3>Essência Festiva</h3>
+                            <p>Desbloqueia no Nível 5</p>
+                            <span class="cost">Bloqueado</span>
+                        </div>
+                        <button class="buy-btn" disabled>Bloqueado</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skins-tab" class="shop-content">
+                <h2>Suas Skins</h2>
+                <div class="skin-grid">
+                    <div class="skin-card active" onclick="selectSkin('default')">
+                        <img src="Assets/panetone_default.png" alt="Padrão">
+                        <span>Padrão</span>
+                    </div>
+                    <div class="skin-card locked" id="skin-santa" onclick="selectSkin('santa')">
+                        <img src="Assets/panetone_santa.png" alt="Papai Noel">
+                        <span>Santa Hat (Lv 3)</span>
+                    </div>
+                    <div class="skin-card locked" id="skin-chocolate" onclick="selectSkin('chocolate')">
+                        <img src="Assets/panetone_chocolate.png" alt="Chocolate">
+                        <span>Chocolatudo (Lv 7)</span>
+                    </div>
+                    <div class="skin-card locked" id="skin-golden" onclick="selectSkin('golden')">
+                        <img src="Assets/panetone_golden.png" alt="Dourado">
+                        <span>Ouro 24k (Lv 10)</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
